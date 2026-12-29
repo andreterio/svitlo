@@ -45,7 +45,7 @@ h2{font-size:22px;margin:20px 0 0}
 .stage.blink .halo{animation:halo .4s steps(1) 3}
 @keyframes blink{0%{fill:#ffdf6b}50%{fill:#0d0d0d}}
 @keyframes halo{0%{opacity:1}50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){*:not(.blink *,#owl,#owl *){animation:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.blink *){animation:none!important}}
 #weather{margin-top:22px;color:#8e8e93;font-size:14px}
 .stage{position:relative}.stage svg{position:relative;z-index:1}
 #sky{position:absolute;inset:-10px -20px;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
@@ -73,29 +73,20 @@ radial-gradient(circle at 22% 55%,#c4c7d0 0 4%,transparent 6%),
 radial-gradient(circle at 38% 35%,#fff,#eef0f4 55%,#cfd3dd);
 box-shadow:inset -5px -5px 12px #8a90a055,0 0 12px #dfe6ff66,0 0 28px #aab8ff33}
 .stage svg{pointer-events:none}.stage svg :is(.glass,.cap,.cord,.wire){pointer-events:auto}
-#owl{position:absolute;z-index:3;width:86px;margin:-30px 0 0 -43px;opacity:0;pointer-events:none}
-#owl svg{width:100%;height:auto;animation:none;pointer-events:none}
-#owl .wing{transform-origin:50px 32px;animation:flapL .28s ease-in-out infinite alternate}
-#owl .wing.r{animation-name:flapR}
-#owl.fly{animation:fly-owl 2.8s ease-in forwards}
-@keyframes flapL{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
-@keyframes flapR{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
-@keyframes fly-owl{0%{opacity:0;transform:scale(.2)}15%{opacity:1;transform:scale(1)}45%{opacity:1;transform:translate(calc(var(--dx)*.3),50px) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),-170px) scale(.7)}}
 #stars{position:absolute;inset:0 -10px;pointer-events:none;display:none}
 #stars:has(~ #orb.moon){display:block}
 #stars::before,#stars::after{content:"";position:absolute;inset:0;animation:twinkle 3.5s ease-in-out infinite}
 #stars::before{background:radial-gradient(circle at 43% 21%,#fff 0 .9px,transparent 2px),radial-gradient(circle at 8% 11%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 48% 76%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 29% 6%,#fff 0 .7px,transparent 1.8px),radial-gradient(circle at 55% 10%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 72% 56%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 17% 30%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 76% 9%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 52% 8%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 73% 19%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 20% 71%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 41% 73%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 15% 76%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 26% 49%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 93% 10%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 81% 28%,#fff 0 .9px,transparent 2px)}
 #stars::after{animation-delay:-1.7s;background:radial-gradient(circle at 70% 56%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 76% 60%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 33% 25%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 12% 75%,#fff 0 .9px,transparent 2px),radial-gradient(circle at 65% 45%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 38% 79%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 67% 55%,#fff 0 .7px,transparent 1.8px),radial-gradient(circle at 21% 64%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 87% 11%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 42% 45%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 78% 65%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 10% 13%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 91% 87%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 95% 91%,#fff 0 .9px,transparent 2px)}
+#orb.sun,#orb.moon{pointer-events:auto;cursor:pointer}
+.cat{position:fixed;left:0;top:0;z-index:20;width:54px;margin:-20px 0 0 -27px;pointer-events:none}
+.cat svg{width:100%;height:auto;animation:none;overflow:visible}
+.cat .leg{animation:step .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.cat .leg:nth-of-type(even){animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
 </style></head><body>
 <h1><span>7-й</span>Заречный<span>Виктория</span></h1>
-<div class="stage"><div id="sky"></div><div id="stars"></div><div id="orb"></div><div id="owl"><svg viewBox="0 0 100 70">
-<path class="wing l" fill="#8a6a4a" d="M38 30C22 10 8 12 0 24c10-1 8 7 14 8-2 4 6 7 10 5 1 6 9 6 14 3z"/>
-<path class="wing r" fill="#8a6a4a" d="M62 30C78 10 92 12 100 24c-10-1-8 7-14 8 2 4-6 7-10 5-1 6-9 6-14 3z"/>
-<path fill="#a9825c" d="M35 14l7 6q8-4 16 0l7-6-1 16c4 20-4 36-14 36S32 50 36 30z"/>
-<ellipse fill="#e6cfa8" cx="50" cy="49" rx="9" ry="13"/>
-<g fill="#fff"><circle cx="43" cy="28" r="7"/><circle cx="57" cy="28" r="7"/></g>
-<g fill="#111"><circle cx="43" cy="28" r="3.5"/><circle cx="57" cy="28" r="3.5"/></g>
-<path fill="#ffb300" d="M47 34h6l-3 7z"/></svg></div><svg viewBox="0 0 120 210" aria-label="Лампа">
+<div class="stage"><div id="sky"></div><div id="stars"></div><div id="orb"></div><svg viewBox="0 0 120 210" aria-label="Лампа">
 <defs><radialGradient id="g"><stop offset="0" stop-color="#ffb300" stop-opacity=".8"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient></defs>
 <circle class="halo" cx="60" cy="150" r="110" fill="url(#g)"/>
 <path class="cord" d="M60 0V85"/><rect class="cap" x="46" y="85" width="28" height="28" rx="4"/>
@@ -193,14 +184,24 @@ box.innerHTML='<div>Кривой Рог</div><div class="temps">'+t(dd.temperatu
 }
 weather();setInterval(weather,900000);
 globalThis.document.addEventListener("visibilitychange",()=>{if(!globalThis.document.hidden)weather()});
-// сова вылетает из луны по нажатию
-const moon=globalThis.document.getElementById("orb"),owl=globalThis.document.getElementById("owl");
-if(moon&&owl)moon.onclick=e=>{
+// из солнца или луны выбегают коты
+const sunMoon=globalThis.document.getElementById("orb");
+const catSvg=c=>'<svg viewBox="0 0 60 44" fill="'+c+'"><path d="M13 24C3 22 2 12 7 7" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/><ellipse cx="27" cy="27" rx="17" ry="9"/><circle cx="45" cy="18" r="10"/><path d="M37 13l1-11 8 7zM47 9l9-7-1 12z"/><g stroke="'+c+'" stroke-width="4" stroke-linecap="round"><path class="leg" d="M16 31v10"/><path class="leg" d="M23 32v10"/><path class="leg" d="M33 32v10"/><path class="leg" d="M40 31v10"/></g><circle cx="42" cy="17" r="1.7" fill="#111"/><circle cx="50" cy="17" r="1.7" fill="#111"/></svg>';
+let busy=false;
+if(sunMoon)sunMoon.onclick=e=>{
 e.stopPropagation();
-if(owl.classList.contains("fly"))return;
-owl.style.left=moon.style.left;owl.style.top=moon.style.top;
-owl.style.setProperty("--dx",(parseFloat(moon.style.left)>50?-1:1)*window.innerWidth+"px");
-owl.classList.add("fly");
-setTimeout(()=>owl.classList.remove("fly"),2900);
+if(busy)return;busy=true;setTimeout(()=>busy=false,3500);
+const r=sunMoon.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,W=window.innerWidth,H=window.innerHeight;
+const colors=["#f29b38","#e8e8ea","#8e8e93","#c98a5a","#ffd9a0"];
+for(let i=0;i<16;i++){
+const cat=document.createElement("div"),dir=i%2?1:-1,size=.7+Math.random()*.6;
+const gx=x+dir*(20+Math.random()*W*.3),gy=H*(.55+Math.random()*.38);
+const at=(px,py,k)=>"translate("+px+"px,"+py+"px) scale("+(dir*k)+","+k+")";
+cat.className="cat";cat.innerHTML=catSvg(colors[i%colors.length]);
+document.body.appendChild(cat);
+cat.animate([{transform:at(x,y,.1),opacity:0},{transform:at((x+gx)/2,y-50,size),opacity:1,offset:.15},
+{transform:at(gx,gy,size),offset:.45},{transform:at(dir>0?W+60:-60,gy,size),opacity:1}],
+{duration:2200+Math.random()*900,delay:i*70,easing:"linear",fill:"both"}).onfinish=()=>cat.remove();
+}
 };
 </script></body></html>
