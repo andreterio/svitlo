@@ -64,15 +64,21 @@ h2{font-size:22px;margin:20px 0 0}
 .precip{margin-top:6px;font-size:13px}
 #orb{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;transition:left 1s,top 1s,opacity .6s}
 #orb.sun{background:radial-gradient(#fff8d0,#ffc53d);box-shadow:0 0 22px #ffb300,0 0 50px #ff980088}
-#orb.moon{width:56px;height:56px;margin:-28px 0 0 -28px;pointer-events:auto;cursor:pointer;
+#orb.moon{width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:auto;cursor:pointer;
 background:radial-gradient(circle at 32% 30%,#b9bdc8 0 9%,#d9dce3 11%,transparent 13%),
 radial-gradient(circle at 66% 58%,#b4b8c4 0 13%,#e0e3e9 15%,transparent 17%),
 radial-gradient(circle at 40% 72%,#c2c5cf 0 7%,transparent 9%),
 radial-gradient(circle at 70% 27%,#c6c9d2 0 5%,transparent 7%),
 radial-gradient(circle at 22% 55%,#c4c7d0 0 4%,transparent 6%),
 radial-gradient(circle at 38% 35%,#fff,#eef0f4 55%,#cfd3dd);
-box-shadow:inset -5px -5px 12px #8a90a055,0 0 20px #dfe6ffcc,0 0 55px #aab8ff77}
+box-shadow:inset -5px -5px 12px #8a90a055,0 0 12px #dfe6ff66,0 0 28px #aab8ff33}
 .stage svg{pointer-events:none}.stage svg :is(.glass,.cap,.cord,.wire){pointer-events:auto}
+#stars{position:absolute;inset:0 -10px;pointer-events:none;display:none}
+#stars:has(~ #orb.moon){display:block}
+#stars::before,#stars::after{content:"";position:absolute;inset:0;animation:twinkle 3.5s ease-in-out infinite}
+#stars::before{background:radial-gradient(circle at 43% 21%,#fff 0 .9px,transparent 2px),radial-gradient(circle at 8% 11%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 48% 76%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 29% 6%,#fff 0 .7px,transparent 1.8px),radial-gradient(circle at 55% 10%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 72% 56%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 17% 30%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 76% 9%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 52% 8%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 73% 19%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 20% 71%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 41% 73%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 15% 76%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 26% 49%,#fff 0 .7px,transparent 2px),radial-gradient(circle at 93% 10%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 81% 28%,#fff 0 .9px,transparent 2px)}
+#stars::after{animation-delay:-1.7s;background:radial-gradient(circle at 70% 56%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 76% 60%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 33% 25%,#fff 0 1.2px,transparent 1.4px),radial-gradient(circle at 12% 75%,#fff 0 .9px,transparent 2px),radial-gradient(circle at 65% 45%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 38% 79%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 67% 55%,#fff 0 .7px,transparent 1.8px),radial-gradient(circle at 21% 64%,#fff 0 .9px,transparent 1.4px),radial-gradient(circle at 87% 11%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 42% 45%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 78% 65%,#fff 0 1.2px,transparent 1.8px),radial-gradient(circle at 10% 13%,#fff 0 .9px,transparent 1.8px),radial-gradient(circle at 91% 87%,#fff 0 .7px,transparent 1.4px),radial-gradient(circle at 95% 91%,#fff 0 .9px,transparent 2px)}
+#orb.sun,#orb.moon{pointer-events:auto;cursor:pointer}
 #owl{position:absolute;z-index:3;width:86px;margin:-30px 0 0 -43px;opacity:0;pointer-events:none}
 #owl svg{width:100%;height:auto;animation:none;pointer-events:none}
 #owl .wing{transform-origin:50px 32px;animation:flapL .28s ease-in-out infinite alternate}
@@ -81,16 +87,19 @@ box-shadow:inset -5px -5px 12px #8a90a055,0 0 20px #dfe6ffcc,0 0 55px #aab8ff77}
 @keyframes flapL{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
 @keyframes flapR{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
 @keyframes fly-owl{0%{opacity:0;transform:scale(.2)}15%{opacity:1;transform:scale(1)}45%{opacity:1;transform:translate(calc(var(--dx)*.3),50px) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),-170px) scale(.7)}}
+.tabs{display:flex;gap:4px;margin-top:20px;padding:4px;border-radius:14px;background:#1c1c1e}
+.tabs button{flex:1;margin:0;border:0;border-radius:11px;padding:10px;font-size:15px;font-weight:600;background:none;color:#8e8e93}
+.tabs button.sel{background:#3a3a3c;color:#fff}.empty{text-align:center;color:#8e8e93;padding:18px 0}
 </style></head><body>
 <h1><span>5-й</span>Заречный</h1>
-<div class="stage"><div id="sky"></div><div id="orb"></div><div id="owl"><svg viewBox="0 0 100 70">
+<div class="stage"><div id="sky"></div><div id="owl"><svg viewBox="0 0 100 70">
 <path class="wing l" fill="#8a6a4a" d="M38 30C22 10 8 12 0 24c10-1 8 7 14 8-2 4 6 7 10 5 1 6 9 6 14 3z"/>
 <path class="wing r" fill="#8a6a4a" d="M62 30C78 10 92 12 100 24c-10-1-8 7-14 8 2 4-6 7-10 5-1 6-9 6-14 3z"/>
 <path fill="#a9825c" d="M35 14l7 6q8-4 16 0l7-6-1 16c4 20-4 36-14 36S32 50 36 30z"/>
 <ellipse fill="#e6cfa8" cx="50" cy="49" rx="9" ry="13"/>
 <g fill="#fff"><circle cx="43" cy="28" r="7"/><circle cx="57" cy="28" r="7"/></g>
 <g fill="#111"><circle cx="43" cy="28" r="3.5"/><circle cx="57" cy="28" r="3.5"/></g>
-<path fill="#ffb300" d="M47 34h6l-3 7z"/></svg></div><svg viewBox="0 0 120 210" aria-label="Лампа">
+<path fill="#ffb300" d="M47 34h6l-3 7z"/></svg></div><div id="stars"></div><div id="orb"></div><svg viewBox="0 0 120 210" aria-label="Лампа">
 <defs><radialGradient id="g"><stop offset="0" stop-color="#ffb300" stop-opacity=".8"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient></defs>
 <circle class="halo" cx="60" cy="150" r="110" fill="url(#g)"/>
 <path class="cord" d="M60 0V85"/><rect class="cap" x="46" y="85" width="28" height="28" rx="4"/>
@@ -118,9 +127,18 @@ function offList(s){const r=[];let a=null;[...s,""].forEach((x,i)=>{
 if(x==="off"&&a===null)a=i;else if(x!=="off"&&a!==null){r.push(hm(a)+"–"+hm(i));a=null;}});
 return r.join(", ")||"нет";}
 function show(cls,icon,status,until){if(document.body.className!==cls)document.body.className=cls;$("status").textContent=status;$("until").textContent=until;}
+// берём самый свежий график: из вашей копии сборщика или из чужой
+async function newest(){
+const urls=[URL_.replace("cr1ma","andreterio"),URL_];
+const list=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"}).then(r=>r.ok===false?null:r.json()).catch(()=>null)));
+const stamp=d=>String(d.fact.update).replace(/(\d+)\.(\d+)\.(\d+) (.*)/,"$3$2$1 $4");
+const found=list.filter(d=>d&&d.fact);
+if(!found.length)throw new Error("нет данных");
+return found.sort((x,y)=>stamp(y).localeCompare(stamp(x)))[0];}
+let tabDay=0; // 0 сегодня, 1 завтра
 async function load(){
 try{
-const data=await (await fetch(URL_,{cache:"no-store"})).json();
+const data=await newest();
 const days={};
 for(const [ts,g] of Object.entries(data.fact.data))
 if(g["GPV"+QUEUE])days[kyiv(new Date(ts*1000))]=halfHours(g["GPV"+QUEUE]);
@@ -138,7 +156,12 @@ const name={on:"Свет есть",off:"Света нет",maybe:"Могут о�
 out+='<div class="row'+cls+'"><div><b>'+hm(a)+'–'+hm(i)+'</b><small>'+name+(cur>=a&&cur<i?' · сейчас':'')+'</small></div><span class="sw"></span></div>';a=i;}
 return out;};
 const tom=days[kyiv(new Date(+now+864e5))];
-$("days").innerHTML=(today?list("Сегодня",today,h*2+(m>=30?1:0)):"")+(tom?list("Завтра",tom,-1):"");
+const show_=()=>{
+const s=tabDay?tom:today,title=tabDay?"Завтра":"Сегодня";
+$("days").innerHTML='<div class="tabs">'+["Сегодня","Завтра"].map((t,i)=>'<button data-day="'+i+'"'+(i===tabDay?' class="sel"':"")+">"+t+"</button>").join("")+"</div>"+
+(s?list(title,s,tabDay?-1:h*2+(m>=30?1:0)):'<p class="empty">График еще не сформирован</p>');};
+$("days").onclick=e=>{const d=e.target&&e.target.dataset&&e.target.dataset.day;if(d!==undefined){tabDay=+d;show_();}};
+show_();
 $("upd").textContent="График обновлён: "+data.fact.update+". Без учёта аварийных.";
 }catch(e){show("","📡","Не загрузилось","Проверьте интернет");$("days").innerHTML="";}
 }
@@ -182,13 +205,13 @@ const f=Math.min(1,Math.max(0,(now-start)/(end-start)));
 const orb=globalThis.document.getElementById("orb");
 orb.className=isDay?"sun":"moon";
 orb.style.left=(6+88*f)+"%";orb.style.top=(72-62*Math.sin(Math.PI*f))+"%";
-orb.style.opacity=/rain|snow|fog|cloud/.test(k)?(isDay?.45:.9):1;
+orb.style.opacity=/rain|snow|fog|cloud/.test(k)?(isDay?.45:.4):(isDay?1:.55);
 box.innerHTML='<div>Кривой Рог</div><div class="temps">'+t(dd.temperature_2m_min[0])+" … "+t(dd.temperature_2m_max[0])+'</div><div class="precip">'+rain+"</div>";
 }catch(e){box.textContent="Погода не загрузилась";}
 }
 weather();setInterval(weather,900000);
 globalThis.document.addEventListener("visibilitychange",()=>{if(!globalThis.document.hidden)weather()});
-// сова вылетает из луны по нажатию
+// сова вылетает из луны или солнца по нажатию
 const moon=globalThis.document.getElementById("orb"),owl=globalThis.document.getElementById("owl");
 if(moon&&owl)moon.onclick=e=>{
 e.stopPropagation();
