@@ -84,6 +84,9 @@ box-shadow:inset -5px -5px 12px #8a90a055,0 0 12px #dfe6ff66,0 0 28px #aab8ff33}
 .cat .leg{animation:step .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
 .cat .leg:nth-of-type(even){animation-direction:alternate-reverse}
 @keyframes step{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}
+.tabs{display:flex;gap:4px;margin-top:20px;padding:4px;border-radius:14px;background:#1c1c1e}
+.tabs button{flex:1;margin:0;border:0;border-radius:11px;padding:10px;font-size:15px;font-weight:600;background:none;color:#8e8e93}
+.tabs button.sel{background:#3a3a3c;color:#fff}.empty{text-align:center;color:#8e8e93;padding:18px 0}
 </style></head><body>
 <h1><span>7-й</span>Заречный<span>Виктория</span></h1>
 <div class="stage"><div id="sky"></div><div id="stars"></div><div id="orb"></div><svg viewBox="0 0 120 210" aria-label="Лампа">
@@ -114,9 +117,18 @@ function offList(s){const r=[];let a=null;[...s,""].forEach((x,i)=>{
 if(x==="off"&&a===null)a=i;else if(x!=="off"&&a!==null){r.push(hm(a)+"–"+hm(i));a=null;}});
 return r.join(", ")||"нет";}
 function show(cls,icon,status,until){if(document.body.className!==cls)document.body.className=cls;$("status").textContent=status;$("until").textContent=until;}
+// берём самый свежий график: из вашей копии сборщика или из чужой
+async function newest(){
+const urls=[URL_.replace("cr1ma","andreterio"),URL_];
+const list=await Promise.all(urls.map(u=>fetch(u,{cache:"no-store"}).then(r=>r.ok===false?null:r.json()).catch(()=>null)));
+const stamp=d=>String(d.fact.update).replace(/(\d+)\.(\d+)\.(\d+) (.*)/,"$3$2$1 $4");
+const found=list.filter(d=>d&&d.fact);
+if(!found.length)throw new Error("нет данных");
+return found.sort((x,y)=>stamp(y).localeCompare(stamp(x)))[0];}
+let tabDay=0; // 0 сегодня, 1 завтра
 async function load(){
 try{
-const data=await (await fetch(URL_,{cache:"no-store"})).json();
+const data=await newest();
 const days={};
 for(const [ts,g] of Object.entries(data.fact.data))
 if(g["GPV"+QUEUE])days[kyiv(new Date(ts*1000))]=halfHours(g["GPV"+QUEUE]);
@@ -134,7 +146,12 @@ const name={on:"Свет есть",off:"Света нет",maybe:"Могут о�
 out+='<div class="row'+cls+'"><div><b>'+hm(a)+'–'+hm(i)+'</b><small>'+name+(cur>=a&&cur<i?' · сейчас':'')+'</small></div><span class="sw"></span></div>';a=i;}
 return out;};
 const tom=days[kyiv(new Date(+now+864e5))];
-$("days").innerHTML=(today?list("Сегодня",today,h*2+(m>=30?1:0)):"")+(tom?list("Завтра",tom,-1):"");
+const show_=()=>{
+const s=tabDay?tom:today,title=tabDay?"Завтра":"Сегодня";
+$("days").innerHTML='<div class="tabs">'+["Сегодня","Завтра"].map((t,i)=>'<button data-day="'+i+'"'+(i===tabDay?' class="sel"':"")+">"+t+"</button>").join("")+"</div>"+
+(s?list(title,s,tabDay?-1:h*2+(m>=30?1:0)):'<p class="empty">График еще не сформирован</p>');};
+$("days").onclick=e=>{const d=e.target&&e.target.dataset&&e.target.dataset.day;if(d!==undefined){tabDay=+d;show_();}};
+show_();
 $("upd").textContent="График обновлён: "+data.fact.update+". Без учёта аварийных.";
 }catch(e){show("","📡","Не загрузилось","Проверьте интернет");$("days").innerHTML="";}
 }
